@@ -26,7 +26,8 @@ p { margin: 0; }
 main { padding: 0 16px calc(84px + var(--safe-b)); max-width: 900px; margin: 0 auto; }
 .tab[hidden] { display: none; }
 
-.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 600px) { .quotes { grid-template-columns: repeat(4, 1fr); } }
 .quote { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; }
 .quote .l { font-size: 12px; color: var(--muted); }
 .quote .v { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -36,7 +37,10 @@ main { padding: 0 16px calc(84px + var(--safe-b)); max-width: 900px; margin: 0 a
 .tile .l { font-size: 12px; color: var(--muted); }
 .tile .v { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tile .s { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; display: flex; flex-direction: column; }
-.neg { color: var(--ok); } .pos { color: var(--bad); }
+.abajo { color: var(--c0); } .arriba { color: var(--c1); }
+.small { font-size: 12px; margin-top: 6px; }
+.aviso { background: var(--panel); border: 1px solid var(--c1); border-radius: var(--r); padding: 8px 12px; margin: 0 0 12px; font-size: 13px; }
+.aviso-btn { margin-left: 4px; font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
 
 .chart { position: relative; width: 100%; min-height: 260px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 6px 4px; }
 .chart.tall { min-height: 320px; }

@@ -72,6 +72,15 @@
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(yFmt)).select('.domain').remove();
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
       .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 70))).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0));
+    if (cfg.shade) {
+      const a = Math.max(m.l, x(cfg.shade.x0)), b = Math.min(W - m.r, x(cfg.shade.x1));
+      if (b > a) {
+        svg.append('rect').attr('x', a).attr('y', m.t).attr('width', b - a).attr('height', H - m.t - m.b).style('fill', 'var(--band)').style('opacity', 0.18);
+        const t = svg.append('text').attr('class', 'lab').attr('y', m.t + 11).text(cfg.shade.label);
+        const w = t.node().getComputedTextLength();
+        t.attr('x', b - w - 3 > m.l ? b - w - 3 : a + 3);
+      }
+    }
     if (cfg.area) {
       svg.append('path').datum(cfg.area.data).attr('d', d3.area().defined((p) => p.y != null).x((p) => x(p.x)).y0(y(0)).y1((p) => y(p.y)))
         .style('fill', cfg.area.color).style('opacity', 0.35);

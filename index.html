@@ -25,18 +25,28 @@
     <!-- 1. Dólar teórico vs CCL y blue -->
     <section class="tab" id="tab-dolar">
       <p class="lead" id="lead-dolar"></p>
+      <div class="aviso" hidden><span class="aviso-texto"></span> <button type="button" class="aviso-btn">Volver a las publicadas</button></div>
+
       <div class="quotes" id="quotes"></div>
+      <p class="muted small" id="fecha-cot"></p>
       <h2>Dólar teórico por período</h2>
-      <p class="muted">Dólar oficial de hoy × ITCRM promedio del período ÷ ITCRM de hoy. Negativo: la cotización de hoy está por debajo del teórico.</p>
+      <p class="muted">Mayorista de hoy × ITCRM promedio del período ÷ ITCRM de hoy (el BCRA calcula el ITCRM con el mayorista). Debajo, el mismo valor en oficial BNA con el spread de hoy.</p>
       <div class="tiles" id="tiles-teo"></div>
       <h2>CCL y blue de hoy contra el teórico</h2>
       <div class="chart" id="ch-comp" role="img" aria-label="Dólar teórico de cada período comparado con el CCL y el blue de hoy"></div>
       <h2>Dólar teórico de cada día</h2>
       <div class="seg" data-rango="teo"></div>
       <div class="chart tall" id="ch-teo" role="img" aria-label="Dólar teórico diario con sus promedios"></div>
+      <p class="muted small">Sombreado: tramo provisorio. El BCRA estima la inflación de los últimos meses y revisa el ITCRM cuando salen los datos.</p>
       <details class="tabla">
         <summary>Tabla por período, régimen y año</summary>
         <div class="tablewrap"><table id="tb-ref"></table></div>
+        <p class="muted small">Rango habitual: dólar teórico con el promedio del período ± un desvío estándar del ITCRM en ese período.</p>
+      </details>
+      <details class="tabla">
+        <summary>Otra referencia: dólar teórico medido al CCL</summary>
+        <p class="muted">ITCRM-CCL = ITCRM × CCL ÷ mayorista. Teórico = CCL de hoy × ITCRM-CCL promedio ÷ ITCRM-CCL de hoy. Hay datos desde 2013, así que los promedios incluyen los dos cepos, cuando la brecha empujaba el ITCRM-CCL hacia arriba: tiende a dar teóricos más altos.</p>
+        <div class="tiles" id="tiles-ccl"></div>
       </details>
     </section>
 
@@ -49,6 +59,11 @@
       <div class="chart tall" id="ch-itcrm" role="img" aria-label="ITCRM diario con promedios"></div>
       <h2>¿Contra qué promedio?</h2>
       <div class="tablewrap"><table id="tb-ventanas"></table></div>
+      <h2>ITCRM oficial y medido al CCL</h2>
+      <p class="lead" id="lead-ccl"></p>
+      <div class="chart" id="ch-ccl" role="img" aria-label="ITCRM oficial e ITCRM medido al CCL desde 2013"></div>
+      <h2>Brecha CCL / mayorista</h2>
+      <div class="chart" id="ch-brecha" role="img" aria-label="Brecha porcentual entre CCL y mayorista"></div>
       <h2>Variación interanual</h2>
       <p class="muted">Promedio mensual contra el mismo mes del año anterior. Positivo: depreciación real; negativo: apreciación real.</p>
       <div class="chart" id="ch-ia" role="img" aria-label="Variación interanual del ITCRM mensual"></div>
@@ -67,8 +82,10 @@
     <!-- 4. Calculadora -->
     <section class="tab" id="tab-calc" hidden>
       <h2>Cotizaciones de hoy</h2>
-      <p class="muted">Vacío = última cotización publicada. Lo que cargues queda guardado en este celular.</p>
+      <p class="muted">Vacío = última cotización publicada. Lo que cargues queda guardado en este celular por 3 días.</p>
+      <div class="aviso" hidden><span class="aviso-texto"></span> <button type="button" class="aviso-btn">Volver a las publicadas</button></div>
       <div class="inputs">
+        <label>Mayorista<input inputmode="decimal" data-in="mayorista"></label>
         <label>Oficial BNA<input inputmode="decimal" data-in="oficial"></label>
         <label>CCL<input inputmode="decimal" data-in="ccl"></label>
         <label>Blue<input inputmode="decimal" data-in="blue"></label>
@@ -87,7 +104,10 @@
         <summary>Cómo se calcula</summary>
         <ul class="notas">
           <li><b>ITCRM:</b> índice de tipo de cambio real multilateral del BCRA (base 17-12-2015 = 100). Sube: depreciación real del peso; baja: apreciación real.</li>
-          <li><b>Dólar teórico:</b> oficial de hoy × ITCRM del período ÷ ITCRM de hoy. Es el dólar que hoy daría el mismo tipo de cambio real que ese período, con precios y cruces de monedas de hoy.</li>
+          <li><b>Dólar teórico:</b> mayorista de hoy × ITCRM del período ÷ ITCRM de hoy. Es el mayorista que hoy daría el mismo tipo de cambio real que ese período, con precios y cruces de monedas de hoy. Se usa el mayorista porque es el tipo de cambio con que el BCRA calcula el ITCRM; el valor en oficial BNA aplica el spread oficial/mayorista de hoy.</li>
+          <li><b>Rango habitual:</b> teórico con el promedio ± un desvío estándar del ITCRM del período.</li>
+          <li><b>ITCRM-CCL:</b> ITCRM × CCL ÷ mayorista. Mide el tipo de cambio real al CCL; es una referencia secundaria porque sus promedios arrastran los años de cepo.</li>
+          <li><b>El promedio no es un equilibrio.</b> Cambios estructurales (superávit energético, términos de intercambio, productividad) pueden justificar un tipo de cambio real distinto del promedio histórico.</li>
           <li><b>Datos:</b> ITCRM del BCRA y cotizaciones (venta) de ArgentinaDatos. Se actualizan solos de lunes a viernes. Los últimos meses del ITCRM son provisorios.</li>
         </ul>
       </details>

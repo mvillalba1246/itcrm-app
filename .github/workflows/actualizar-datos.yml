@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Instalar dependencias
-        run: pip install pandas openpyxl
+        run: pip install pandas numpy openpyxl
       - name: Bajar ITCRM y cotizaciones
         run: python scripts/actualizar.py
       - name: Guardar cambios
@@ -37,3 +37,6 @@ jobs:
             git commit -m "Datos al $(date -u +%Y-%m-%d)"
             git push
           fi
+      - name: Avisar si el ITCRM viene atrasado
+        run: |
+          python -c "import json,sys; a=json.load(open('data/meta.json')).get('avisos',[]); print('\n'.join(a) or 'Sin avisos.'); sys.exit(1 if a else 0)"
