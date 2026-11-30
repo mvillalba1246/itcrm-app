@@ -1,7 +1,7 @@
 {
- "itcrm_ultima_fecha": "2026-11-27",
+ "itcrm_ultima_fecha": "2026-11-30",
  "cotizaciones_ultima_fecha": "2026-11-30",
- "actualizado": "2026-11-30T19:39:54Z",
+ "actualizado": "2026-11-30T21:43:07Z",
  "fuentes": {
   "itcrm": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/itcrm-serie.xlsx",
   "cotizaciones": "ArgentinaDatos (github.com/enzonotario/esjs-argentina-datos-api)"
