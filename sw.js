@@ -1,5 +1,5 @@
 // Archivos de la app: primero caché (funciona sin conexión). Datos: primero red, caché si no hay conexión.
-const VERSION = 'itcrm-v1';
+const VERSION = 'itcrm-v2';
 const APP = ['./', 'index.html', 'styles.css', 'charts.js', 'app.js', 'lib/d3.min.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(APP))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
