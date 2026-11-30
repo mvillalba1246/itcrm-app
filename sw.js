@@ -1,5 +1,5 @@
 // Archivos de la app y datos: primero red (así cada cambio llega enseguida); si no hay conexión, lo guardado en caché.
-const VERSION = 'itcrm-v3';
+const VERSION = 'itcrm-v4';
 const APP = ['./', 'index.html', 'styles.css', 'charts.js', 'app.js', 'lib/d3.min.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(APP))); self.skipWaiting(); });

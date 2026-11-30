@@ -23,7 +23,7 @@ p { margin: 0; }
 .muted { color: var(--muted); font-size: 13px; }
 .lead { font-size: 15px; margin: 6px 0 12px; }
 .lead b { font-variant-numeric: tabular-nums; }
-main { padding: 0 16px calc(84px + var(--safe-b)); max-width: 900px; margin: 0 auto; }
+main { padding: 0 16px calc(104px + var(--safe-b)); max-width: 900px; margin: 0 auto; }
 .tab[hidden] { display: none; }
 
 .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -80,5 +80,6 @@ input { font: inherit; font-size: 16px; color: var(--fg); background: var(--pane
 .calc p { font-size: 15px; margin-bottom: 8px; }
 
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--panel); border-top: 1px solid var(--line); padding-bottom: var(--safe-b); z-index: 5; }
-.tabs button { font: inherit; font-size: 13px; padding: 14px 0; background: none; border: 0; color: var(--muted); }
-.tabs button.on { color: var(--accent); font-weight: 600; box-shadow: inset 0 3px 0 var(--accent); }
+.tabs button { font: inherit; font-size: 15px; min-height: 74px; padding: 10px 0 12px; background: none; border: 0; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; }
+.tabs svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tabs button.on { color: var(--accent); font-weight: 600; box-shadow: inset 0 3px 0 var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
