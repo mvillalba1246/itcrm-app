@@ -81,19 +81,21 @@
     const hpRows = m.map((r, i) => ({ mes: r.mes, v: r.v, tend: Math.exp(tHp[i]), ciclo: (r.v / Math.exp(tHp[i]) - 1) * 100 }));
     const ham = hamilton(ly, 24, 12).map(({ t, fit }) => ({ mes: m[t].mes, v: m[t].v, fit: Math.exp(fit), ciclo: (Math.exp(ly[t] - fit) - 1) * 100 }));
     const ia = m.map((r, i) => ({ mes: r.mes, y: i >= 12 ? (r.v / m[i - 12].v - 1) * 100 : null })).filter((r) => r.y != null);
-    // ITCRM-CCL diario = ITCRM × CCL / mayorista, con la última cotización hábil (hasta 5 días antes)
-    const cot = D.cot.filter((c) => c.ccl > 0 && c.mayorista > 0);
+    // ITCRM-CCL diario = ITCRM × CCL / mayorista, con la última cotización hábil (hasta 5 días antes).
+    // Si esa cotización no tiene mayorista (fuente congelada), el día queda vacío: no se arrastra un mayorista viejo.
+    const cot = D.cot;
     const ccl = []; let j = -1;
     for (const r of d) {
       while (j + 1 < cot.length && cot[j + 1].fecha <= r.f) j++;
-      if (j >= 0 && diasEntre(cot[j].fecha, r.f) <= 5) {
+      if (j >= 0 && cot[j].mayorista > 0 && cot[j].ccl > 0 && diasEntre(cot[j].fecha, r.f) <= 5) {
         const br = cot[j].ccl / cot[j].mayorista;
         ccl.push({ f: r.f, v: r.v * br, itcrm: r.v, brecha: (br - 1) * 100 });
-      }
+      } else if (ccl.length) ccl.push({ f: r.f, v: null, itcrm: r.v, brecha: null }); // hueco visible en el gráfico
     }
-    const lastCcl = ccl.length ? ccl[ccl.length - 1].f : last;
-    const cclVent = [[5, 'Últimos 5 años'], [10, 'Últimos 10 años'], [null, 'Desde ' + (ccl[0] ? ccl[0].f.slice(0, 4) : '2013')]].map(([a, n]) => {
-      const rows = a ? ccl.filter((r) => r.f > corte(lastCcl, a)) : ccl; return { concepto: n, prom: mean(rows.map((r) => r.v)) };
+    const cclOk = ccl.filter((r) => r.v != null);
+    const lastCcl = cclOk.length ? cclOk[cclOk.length - 1].f : last;
+    const cclVent = [[5, 'Últimos 5 años'], [10, 'Últimos 10 años'], [null, 'Desde ' + (cclOk[0] ? cclOk[0].f.slice(0, 4) : '2013')]].map(([a, n]) => {
+      const rows = a ? cclOk.filter((r) => r.f > corte(lastCcl, a)) : cclOk; return { concepto: n, prom: mean(rows.map((r) => r.v)) };
     });
     // Tramo provisorio del ITCRM: aproximadamente los 2 últimos meses (inflación estimada con el REM)
     const provDesde = (() => { const dd = new Date(Date.UTC(+last.slice(0, 4), +last.slice(5, 7) - 2, 1)); return dd.toISOString().slice(0, 10); })();
@@ -248,7 +250,7 @@
       height: 260, series: [{ data: cc.map((r) => ({ x: xc(r), y: r.v })), color: 'var(--c1)', width: 1.2 }, { data: cc.map((r) => ({ x: xc(r), y: r.itcrm })), color: 'var(--c0)', width: 1.2 }],
       refs: [{ y: ref13.prom, label: 'Prom. CCL ' + F.f1(ref13.prom), short: F.f1(ref13.prom), color: 'var(--c1)' }],
       key: [['ITCRM-CCL', 'var(--c1)'], ['ITCRM oficial', 'var(--c0)'], ['Prom. ITCRM-CCL', 'var(--c1)', true]],
-      tip: (i) => ['ITCRM-CCL ' + F.f1(cc[i].v), 'ITCRM oficial ' + F.f1(cc[i].itcrm), 'Brecha ' + F.pct(cc[i].brecha, true)]
+      tip: (i) => cc[i].v == null ? ['ITCRM oficial ' + F.f1(cc[i].itcrm), 'Sin mayorista publicado ese día'] : ['ITCRM-CCL ' + F.f1(cc[i].v), 'ITCRM oficial ' + F.f1(cc[i].itcrm), 'Brecha ' + F.pct(cc[i].brecha, true)]
     });
     lineChart($('#ch-brecha'), {
       height: 200, zero: true, series: [{ data: cc.map((r) => ({ x: xc(r), y: r.brecha })), color: 'var(--c3)', width: 1.2 }],
