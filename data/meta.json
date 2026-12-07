@@ -1,12 +1,13 @@
 {
  "itcrm_ultima_fecha": "2026-12-04",
- "cotizaciones_ultima_fecha": "2026-12-03",
- "actualizado": "2026-12-04T22:35:35Z",
+ "cotizaciones_ultima_fecha": "2026-12-04",
+ "actualizado": "2026-12-07T22:40:33Z",
  "avisos": [],
  "meses_con_desfase_corregido": [
   "2026-09",
   "2026-10",
-  "2026-11"
+  "2026-11",
+  "2026-12"
  ],
  "dias_mayorista_vacio": 22,
  "fuentes": {
