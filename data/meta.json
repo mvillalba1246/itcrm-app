@@ -1,14 +1,9 @@
 {
  "itcrm_ultima_fecha": "2026-12-09",
  "cotizaciones_ultima_fecha": "2026-12-04",
- "actualizado": "2026-12-09T22:45:40Z",
+ "actualizado": "2026-12-10T03:23:38Z",
  "avisos": [],
- "meses_con_desfase_corregido": [
-  "2026-09",
-  "2026-10",
-  "2026-11",
-  "2026-12"
- ],
+ "meses_con_desfase_corregido": [],
  "dias_mayorista_vacio": 22,
  "fuentes": {
   "itcrm": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/itcrm-serie.xlsx",
