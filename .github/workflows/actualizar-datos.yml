@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Instalar dependencias
-        run: pip install pandas numpy openpyxl
+        run: pip install pandas numpy openpyxl xlrd
       - name: Bajar ITCRM y cotizaciones
         run: python scripts/actualizar.py
       - name: Guardar cambios
