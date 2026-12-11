@@ -1,12 +1,18 @@
 {
  "itcrm_ultima_fecha": "2026-12-10",
- "cotizaciones_ultima_fecha": "2026-12-09",
- "actualizado": "2026-12-10T22:54:31Z",
+ "cotizaciones_ultima_fecha": "2026-12-11",
+ "actualizado": "2026-12-11T16:47:45Z",
  "avisos": [],
  "meses_con_desfase_corregido": [],
- "dias_mayorista_vacio": 22,
+ "dias_mayorista_vacio": 0,
+ "mayorista": {
+  "fuente": "com3500.xls, hoja TCR diario y TCNPM, columna 3",
+  "dias_del_bcra": 3413
+ },
+ "notas": [],
  "fuentes": {
   "itcrm": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/itcrm-serie.xlsx",
+  "mayorista": "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/com3500.xls",
   "cotizaciones": "ArgentinaDatos (github.com/enzonotario/esjs-argentina-datos-api)"
  }
 }
