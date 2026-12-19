@@ -1,13 +1,13 @@
 {
  "itcrm_ultima_fecha": "2026-12-18",
- "cotizaciones_ultima_fecha": "2026-12-17",
- "actualizado": "2026-12-18T22:10:52Z",
+ "cotizaciones_ultima_fecha": "2026-12-18",
+ "actualizado": "2026-12-19T02:21:21Z",
  "avisos": [],
  "meses_con_desfase_corregido": [],
  "dias_mayorista_vacio": 0,
  "mayorista": {
   "fuente": "com3500.xls, hoja TCR diario y TCNPM, columna 3",
-  "dias_del_bcra": 3418
+  "dias_del_bcra": 3419
  },
  "notas": [],
  "fuentes": {
